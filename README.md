@@ -115,7 +115,7 @@ The code was written with Claude Code as the coding agent, under my direction an
 
 ## Getting started
 
-Requirements: Node.js 20, `psql`, and a Supabase project (the free tier is enough; a local stack from the Supabase CLI also works).
+Requirements: Node.js 22 or later, `psql`, and a Supabase project (the free tier is enough; a local stack from the Supabase CLI also works).
 
 ```bash
 git clone https://github.com/leonardo-merlo/fashion-ecommerce-erp.git
