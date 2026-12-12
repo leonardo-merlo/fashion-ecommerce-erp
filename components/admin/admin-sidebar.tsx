@@ -184,7 +184,7 @@ export function AdminSidebar({
         </SidebarPopover>
 
         <div className="sidebar-user-row">
-          <div className="sidebar-avatar">HC</div>
+          <div className="sidebar-avatar">AD</div>
           <div className="sidebar-user">
             <span className="name">Admin</span>
             <span className="role">Proprietário</span>
