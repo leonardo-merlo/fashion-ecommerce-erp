@@ -6,7 +6,13 @@ Online store with a built-in production ERP for a handmade fashion brand: custom
 
 > Developed over ~6 months (since May 2026) in a private production repository (190+ commits). This is a sanitized snapshot: the client's brand, catalog, photos and business data were replaced with a fictional brand, **Ateliê Exemplo**. Product photos are from [Unsplash](https://unsplash.com/license).
 
-<!-- Screenshots / GIF: storefront, admin dashboard, production order blocked by missing material -->
+| Storefront | Product page |
+|---|---|
+| ![Storefront home page with the hero banner](docs/screenshots/storefront-home.jpg) | ![Product page with color variants](docs/screenshots/product-page.jpg) |
+| **Admin dashboard** | **Production order blocked by a missing material** |
+| ![Admin dashboard with today's orders, open production orders and low stock](docs/screenshots/admin-dashboard.png) | ![Production order detail: every cut piece is available except the black leather one, which shows how many to buy](docs/screenshots/production-order-missing-material.png) |
+
+<sub>Screenshots from a local install with the demo seed (`supabase/seed.sql`).</sub>
 
 ## The problem
 
