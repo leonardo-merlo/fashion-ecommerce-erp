@@ -10,13 +10,20 @@ create table public.user_profiles (
 
 alter table public.user_profiles enable row level security;
 
-create policy "admin_all" on public.user_profiles
-  for all using (
-    exists (
-      select 1 from public.user_profiles p
-      where p.id = auth.uid() and p.role = 'admin'
-    )
+-- A policy de user_profiles não pode consultar user_profiles direto: o Postgres
+-- aplica a mesma policy à subconsulta e para com "infinite recursion detected".
+-- A função roda como dona da tabela (security definer), então lê o papel sem RLS.
+create or replace function public.is_admin()
+returns boolean language sql stable security definer
+set search_path = public as $$
+  select exists (
+    select 1 from public.user_profiles
+    where id = auth.uid() and role = 'admin'
   );
+$$;
+
+create policy "admin_all" on public.user_profiles
+  for all using (public.is_admin());
 
 create policy "customer_own" on public.user_profiles
   for select using (id = auth.uid());
